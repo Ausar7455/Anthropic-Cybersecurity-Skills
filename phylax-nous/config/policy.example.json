@@ -1,0 +1,40 @@
+{
+  "_readme": "Copy this file to ~/.phylax/policy.json (Windows: C:\\Users\\<you>\\.phylax\\policy.json) and edit it. Lines starting with _ are notes.",
+
+  "mode": "observe",
+  "_mode": "observe = record and flag only. enforce = also stop blocked calls. Start with observe for a week.",
+
+  "learning_events": 200,
+  "_learning_events": "How many events per agent Phylax watches before it starts flagging never-seen actions.",
+
+  "rate_per_minute_floor": 30,
+
+  "agents": {
+    "trader-tay-scout": {
+      "_what": "Example research agent. 'allowed' uses target:action patterns; * means anything.",
+      "allowed": ["market-data:*", "news:*", "broker:get_*", "broker:place_order", "filesystem:read_*"]
+    },
+    "trader-tay": {
+      "allowed": ["filesystem:read_*", "filesystem:list_*", "brokerage:get_*"]
+    }
+  },
+
+  "needs_approval": ["*:place_order", "*:cancel_all*", "*:withdraw*", "*:transfer*", "*:delete*", "*:write_file"],
+  "_needs_approval": "High-impact actions. In enforce mode these wait for a human yes.",
+
+  "arg_limits": {
+    "*:place_order": {"qty": 100, "notional": 1000}
+  },
+  "_arg_limits": "Hard ceilings on numeric arguments. Over the limit = block.",
+
+  "mcp_servers": {
+    "filesystem": {"package": "@modelcontextprotocol/server-filesystem", "ecosystem": "npm"}
+  },
+  "_mcp_servers": "Name each MCP server you proxy and its install package, so intel-update can check it for advisories.",
+
+  "watch_products": ["windows", "chrome", "node.js"],
+  "_watch_products": "Words matched against CISA's exploited-vulnerability list (vendor + product).",
+
+  "injection_pattern_feeds": [],
+  "extra_injection_patterns": []
+}

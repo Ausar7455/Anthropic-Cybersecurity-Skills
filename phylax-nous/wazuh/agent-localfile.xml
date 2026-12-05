@@ -1,0 +1,11 @@
+<!--
+  Tells the Wazuh agent on the PC running your AI agents to read Phylax's log.
+  Where: paste inside <ossec_config> in the Wazuh agent's ossec.conf
+    Windows: C:\Program Files (x86)\ossec-agent\ossec.conf
+    Linux:   /var/ossec/etc/ossec.conf
+  Change the path to your own user folder, then restart the Wazuh agent.
+-->
+<localfile>
+  <log_format>json</log_format>
+  <location>C:\Users\YOUR-NAME\.phylax\logs\agent-events.jsonl</location>
+</localfile>

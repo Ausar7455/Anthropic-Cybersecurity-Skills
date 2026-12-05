@@ -1,0 +1,18 @@
+{
+  "_readme": "Cursor: Settings > MCP > edit mcp.json. Each server is wrapped by Phylax: Cursor starts Phylax, Phylax starts the real server. Fix the two paths for your PC. The real server command goes after --.",
+  "mcpServers": {
+    "filesystem": {
+      "command": "python",
+      "args": [
+        "-m", "phylax", "mcp-proxy",
+        "--agent", "trader-tay",
+        "--server", "filesystem",
+        "--",
+        "npx", "-y", "@modelcontextprotocol/server-filesystem", "D:\\Users\\YOUR-NAME\\TraderTay\\data"
+      ],
+      "env": {
+        "PYTHONPATH": "D:\\Users\\YOUR-NAME\\Phylax-Nous\\phylax-nous"
+      }
+    }
+  }
+}

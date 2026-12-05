@@ -1,0 +1,6 @@
+{"catalogVersion": "test.1", "vulnerabilities": [
+  {"cveID": "CVE-0000-0001", "vendorProject": "ExampleVendor", "product": "Node.js Widget", "dateAdded": "2026-12-01",
+   "shortDescription": "Test entry, not a real CVE.", "requiredAction": "Patch."},
+  {"cveID": "CVE-0000-0002", "vendorProject": "OtherVendor", "product": "Toaster", "dateAdded": "2026-12-01",
+   "shortDescription": "Test entry, not a real CVE.", "requiredAction": "Patch."}
+]}
